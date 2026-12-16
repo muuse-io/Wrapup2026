@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Muuse Wrapped 2026 — Reimagining Reuse Across the Globe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        muuse: {
+                            coral: '#ED6F5B',      /* RGB 237, 111, 91 - Primary Brand Coral */
+                            coralDark: '#D85843',  /* Deeper Coral for active/hover states */
+                            coralLight: '#F49686', /* Soft Coral highlight */
+                            charcoal: '#333133',   /* RGB 51, 49, 51 - Dark Charcoal Canvas */
+                            deep: '#242224',       /* Outer desktop backdrop */
+                            gray: '#E6E7E8',       /* RGB 230, 231, 232 - Soft Light Gray */
+                            white: '#FFFFFF',      /* RGB 255, 255, 255 - Pure White */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Core layout & mobile-first story shell */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #242224;
+            color: #FFFFFF;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* Ambient background floating animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-18px) rotate(6deg) scale(1.04); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(16px) rotate(-7deg); }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.32; transform: scale(1); }
+            50% { opacity: 0.58; transform: scale(1.08); }
+        }
+
+        .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+        .animate-float-reverse { animation: floatReverse 8.5s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 24s linear infinite; }
+        .animate-pulse-glow { animation: pulseGlow 5s ease-in-out infinite; }
+
+        /* Staggered slide entrance transitions */
+        .slide-content .stagger-1,
+        .slide-content .stagger-2,
+        .slide-content .stagger-3,
+        .slide-content .stagger-4 {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide-active .stagger-1 { opacity: 1; transform: translateY(0); transition-delay: 0.05s; }
+        .slide-active .stagger-2 { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+        .slide-active .stagger-3 { opacity: 1; transform: translateY(0); transition-delay: 0.23s; }
+        .slide-active .stagger-4 { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+
+        /* Custom subtle scrollbar for Summary slide */
+        .custom-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(230, 231, 232, 0.08);
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(237, 111, 91, 0.65);
+            border-radius: 10px;
+        }
+
+        /* Glassmorphism cards tuned for Muuse Charcoal & Light Gray */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(230, 231, 232, 0.16);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-muuse-deep font-sans antialiased">
+
+    <!-- Desktop Ambient Glow Backdrop -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden hidden sm:block">
+        <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-muuse-coral/20 blur-3xl animate-pulse-glow"></div>
+        <div class="absolute -bottom-32 -right-32 w-[30rem] h-[30rem] rounded-full bg-muuse-gray/10 blur-3xl animate-pulse-glow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Main Mobile-First Story Frame -->
+    <main id="story-shell" class="relative w-full h-full sm:w-[430px] sm:h-[820px] sm:max-h-[92vh] sm:rounded-[34px] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-muuse-gray/15 bg-muuse-charcoal flex flex-col justify-between transition-colors duration-500">
+        
+        <!-- Confetti Overlay Canvas (Slide 6 & Slide 8) -->
+        <canvas id="confetti-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+        <!-- Ambient Decorative SVG Shapes -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+            <svg class="absolute -top-24 -right-24 w-72 h-72 text-muuse-coral/15 animate-spin-slow" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="14" stroke-dasharray="28 18" stroke-linecap="round"/>
+                <circle cx="100" cy="100" r="55" stroke="currentColor" stroke-width="6" stroke-dasharray="12 12"/>
+            </svg>
+            <svg class="absolute bottom-20 -left-10 w-44 h-44 text-muuse-gray/[0.06] animate-float-slow" viewBox="0 0 120 140" fill="none">
+                <path d="M25 32H95L86 122C85.4 127.6 80.7 132 75 132H45C39.3 132 34.6 127.6 34 122L25 32Z" stroke="currentColor" stroke-width="6"/>
+                <rect x="20" y="18" width="80" height="14" rx="7" stroke="currentColor" stroke-width="6"/>
+                <path d="M44 18V10C44 7.8 45.8 6 48 6H72C74.2 6 76 7.8 76 10V18" stroke="currentColor" stroke-width="6"/>
+            </svg>
+            <svg class="absolute top-36 -right-8 w-36 h-36 text-muuse-coral/[0.12] animate-float-reverse" viewBox="0 0 120 140" fill="none">
+                <path d="M25 32H95L86 122C85.4 127.6 80.7 132 75 132H45C39.3 132 34.6 127.6 34 122L25 32Z" stroke="currentColor" stroke-width="6"/>
+                <rect x="20" y="18" width="80" height="14" rx="7" stroke="currentColor" stroke-width="6"/>
+            </svg>
+        </div>
+
+        <!-- Top Header: 8 Segmented Progress Bars + Brand Header + Controls -->
+        <header class="relative z-30 pt-4 px-4 pb-2">
+            <!-- Segmented Progress Bar Container -->
+            <div id="progress-container" class="grid grid-cols-8 gap-1.5 mb-3"></div>
+
+            <!-- Brand Identity & Playback Controls -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-muuse-coral flex items-center justify-center shadow-md shadow-muuse-coral/30">
+                        <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none">
+                            <path d="M8 10H24L22.2 26.2C22.1 27.2 21.2 28 20.2 28H11.8C10.8 28 9.9 27.2 9.8 26.2L8 10Z" fill="currentColor"/>
+                            <rect x="6.5" y="6.5" width="19" height="3.2" rx="1.6" fill="currentColor"/>
+                            <path d="M12.5 6.5V4.8C12.5 4.1 13.1 3.5 13.8 3.5H18.2C18.9 3.5 19.5 4.1 19.5 4.8V6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M13.5 18.5C13.5 17.1 14.6 16 16 16C16.9 16 17.7 16.5 18.1 17.2M18.5 19.5C18.5 20.9 17.4 22 16 22C15.1 22 14.3 21.5 13.9 20.8" stroke="#333133" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-sm tracking-tight text-white block leading-none">MUUSE</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-muuse-coral">Wrapped 2026</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="btn-jump-summary" class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition active:scale-95 cursor-pointer" title="Jump to 2026 Summary">
+                        Summary
+                    </button>
+                    <button type="button" id="btn-play-pause" aria-label="Pause or Play story" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition active:scale-95 cursor-pointer">
+                        <svg id="icon-pause" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="6" y="5" width="4" height="14" rx="1.5"/>
+                            <rect x="14" y="5" width="4" height="14" rx="1.5"/>
+                        </svg>
+                        <svg id="icon-play" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5.14v14l11-7-11-7z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- SLIDES VIEWPORT (Unified tap-left/tap-right handler ignores clicks on buttons/links) -->
+        <div id="slides-viewport" class="relative z-20 flex-1 flex flex-col justify-center px-6 pb-4 overflow-hidden">
+
+            <!-- ==================== SLIDE 1: COVER SLIDE ==================== -->
+            <section data-slide="0" class="slide-content slide-active flex flex-col justify-between h-full py-3">
+                <div class="stagger-1 mt-1">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muuse-coral/20 border border-muuse-coral/45 text-muuse-coralLight text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-muuse-coral animate-ping"></span>
+                        2026 Impact Recap
+                    </span>
+                </div>
+
+                <div class="my-auto space-y-5">
+                    <!-- Hero Reusable Cup Badge -->
+                    <div class="stagger-2 relative w-24 h-24 rounded-3xl bg-gradient-to-br from-muuse-coral to-muuse-coralDark p-0.5 shadow-2xl shadow-muuse-coral/35">
+                        <div class="w-full h-full rounded-[22px] bg-muuse-charcoal flex items-center justify-center relative overflow-hidden">
+                            <svg class="w-14 h-14 text-muuse-coral" viewBox="0 0 64 64" fill="none">
+                                <path d="M16 20H48L44.4 52.4C44.2 54.4 42.4 56 40.4 56H23.6C21.6 56 19.8 54.4 19.6 52.4L16 20Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="3"/>
+                                <rect x="13" y="13" width="38" height="7" rx="3.5" fill="currentColor"/>
+                                <path d="M25 13V9.5C25 8.1 26.1 7 27.5 7H36.5C37.9 7 39 8.1 39 9.5V13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M26 36C26 32.7 28.7 30 32 30C33.9 30 35.6 30.9 36.7 32.3M38 38C38 41.3 35.3 44 32 44C30.1 44 28.4 43.1 27.3 41.7" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="stagger-2 space-y-2">
+                        <p class="font-display font-bold text-xs uppercase tracking-[0.22em] text-muuse-coralLight">
+                            Muuse Limited
+                        </p>
+                        <h1 class="font-display font-bold text-4xl sm:text-[44px] leading-[1.05] tracking-tight text-white">
+                            Muuse Wrapped <span class="text-muuse-coral underline decoration-muuse-gray decoration-4 underline-offset-4">2026</span>
+                        </h1>
+                    </div>
+
+                    <p class="stagger-3 text-base text-muuse-gray leading-relaxed">
+                        A year of bold circular milestones across the globe—from stadium crowds in Canada to smart vending in Singapore and VIP lounges in Hong Kong.
+                    </p>
+                </div>
+
+                <div class="stagger-4 pt-2">
+                    <button type="button" id="btn-unwrap-start" class="w-full py-4 px-6 rounded-2xl bg-muuse-coral hover:bg-muuse-coralDark text-white font-display font-bold text-base tracking-wide flex items-center justify-center gap-2.5 shadow-lg shadow-muuse-coral/35 transition transform active:scale-[0.98] cursor-pointer">
+                        <span>Tap to Unwrap 2026</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 2: MILESTONE 1 (LIVE NATION × FIFA WORLD CUP CANADA) ==================== -->
+            <section data-slide="1" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-muuse-coral text-white text-xs font-bold uppercase tracking-wider">
+                        Milestone 01 • Global Stage
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🇨🇦 Canada</span>
+                </div>
+
+                <div class="my-auto space-y-5">
+                    <!-- Live Nation × FIFA World Cup Card -->
+                    <div class="stagger-1 glass-card rounded-3xl p-5 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-muuse-coral/25 text-muuse-coral flex items-center justify-center font-bold text-lg">🏟️</span>
+                                <div>
+                                    <div class="text-[11px] text-muuse-gray/75 uppercase tracking-wider font-semibold">Official Collaboration</div>
+                                    <div class="font-display font-bold text-white text-sm">Live Nation × Muuse</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-white text-muuse-charcoal text-[11px] font-bold">FIFA World Cup</span>
+                        </div>
+                        <div class="h-2 w-full rounded-full bg-white/15 overflow-hidden">
+                            <div class="h-full w-4/5 bg-gradient-to-r from-muuse-coral to-muuse-gray rounded-full"></div>
+                        </div>
+                        <div class="mt-2.5 flex items-center justify-between text-[11px] text-muuse-gray/85">
+                            <span>Zero-waste stadium hospitality</span>
+                            <a href="https://lnkd.in/p/gpEHzwAi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-muuse-coralLight hover:text-white font-semibold underline underline-offset-2">
+                                <span>LinkedIn Post</span>
+                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M7 17L17 7M7 7h10v10"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h2 class="stagger-2 font-display font-bold text-3xl sm:text-4xl leading-tight text-white">
+                        Taking the World Stage with <span class="text-muuse-coral">Live Nation.</span>
+                    </h2>
+
+                    <p class="stagger-3 text-[15px] text-muuse-gray leading-relaxed">
+                        We collaborated with <strong class="text-white">Live Nation</strong> and were on the ground at the <strong class="text-white">FIFA World Cup in Canada</strong>, bringing circular reuse to massive live sports and entertainment crowds.
+                    </p>
+                </div>
+
+                <div class="stagger-4 glass-card rounded-2xl p-3.5 flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-muuse-coral/25 text-muuse-coral flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs text-muuse-gray">
+                        Proving that circular systems thrive at mega-events with tens of thousands of fans.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 3: MILESTONE 2 (ECODABAO SINGAPORE) ==================== -->
+            <section data-slide="2" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-white text-muuse-charcoal text-xs font-bold uppercase tracking-wider">
+                        Milestone 02 • World First
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🇸🇬 Singapore</span>
+                </div>
+
+                <div class="my-auto space-y-5">
+                    <!-- EcoDabao Smart Vending Card -->
+                    <div class="stagger-1 glass-card rounded-3xl p-5 border-muuse-coral/40 relative">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-20 rounded-2xl bg-gradient-to-b from-muuse-coral/35 to-muuse-charcoal border border-muuse-coral/60 flex flex-col items-center justify-between p-2 shrink-0">
+                                <div class="w-8 h-1.5 rounded-full bg-muuse-coral"></div>
+                                <div class="w-9 h-9 rounded-lg bg-white flex items-center justify-center text-muuse-charcoal font-display font-bold text-xs shadow-sm">
+                                    24/7
+                                </div>
+                                <div class="w-10 h-2 rounded bg-muuse-gray/40"></div>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[11px] font-bold uppercase tracking-widest text-muuse-coralLight">Automated Reuse Tech</span>
+                                <h3 class="font-display font-bold text-xl text-white">EcoDabao Smart Vending</h3>
+                                <p class="text-xs text-muuse-gray/85">Tap, dispense, dabao, return—zero friction.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="stagger-2 font-display font-bold text-3xl sm:text-4xl leading-tight text-white">
+                        EcoDabao: A <span class="text-muuse-coral">World-First</span> in Singapore.
+                    </h2>
+
+                    <p class="stagger-3 text-[15px] text-muuse-gray leading-relaxed">
+                        We launched the <strong class="text-white">EcoDabao</strong> program in Singapore with smart vending machines—a <strong class="text-white">first-of-its-kind</strong> automated reuse solution for everyday takeaway meals.
+                    </p>
+                </div>
+
+                <div class="stagger-4 glass-card rounded-2xl p-3.5 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-lg">🥡</span>
+                        <span class="text-xs font-medium text-muuse-gray">Reinventing Singapore’s iconic takeaway culture</span>
+                    </div>
+                    <a href="https://lnkd.in/p/gpEHzwAi" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-muuse-coral hover:text-white underline underline-offset-2 shrink-0 ml-2">
+                        View Post ↗
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 4: MILESTONE 3 (COCA-COLA × HK SEVENS) ==================== -->
+            <section data-slide="3" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-muuse-coral text-white text-xs font-bold uppercase tracking-wider">
+                        Milestone 03 • VIP Activation
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🇭🇰 Hong Kong</span>
+                </div>
+
+                <div class="my-auto space-y-5">
+                    <!-- Coca-Cola × HK Sevens Connected Cup Card -->
+                    <div class="stagger-1 rounded-3xl p-5 bg-gradient-to-br from-muuse-coral/35 via-white/10 to-muuse-charcoal border border-muuse-coral/50 backdrop-blur-md">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-base text-white">Coca-Cola × HK Sevens</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-white text-muuse-coral font-extrabold text-[11px]">Coke+ Rewards</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                            <div class="rounded-xl bg-muuse-charcoal/70 border border-white/10 p-2.5">
+                                <div class="text-base mb-0.5">🥂</div>
+                                <div class="text-[11px] font-semibold text-white">VIP Booths</div>
+                            </div>
+                            <div class="rounded-xl bg-muuse-charcoal/70 border border-white/10 p-2.5">
+                                <div class="text-base mb-0.5">📲</div>
+                                <div class="text-[11px] font-semibold text-white">Smart Cup</div>
+                            </div>
+                            <div class="rounded-xl bg-muuse-charcoal/70 border border-white/10 p-2.5">
+                                <div class="text-base mb-0.5">🎁</div>
+                                <div class="text-[11px] font-semibold text-muuse-coralLight">Coke+ Entry</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="stagger-2 font-display font-bold text-3xl sm:text-4xl leading-tight text-white">
+                        Coca-Cola × <span class="text-muuse-coral">HK Sevens</span> VIP Experience.
+                    </h2>
+
+                    <p class="stagger-3 text-[15px] text-muuse-gray leading-relaxed">
+                        In Hong Kong, we partnered with <strong class="text-white">Coca-Cola</strong> at <strong class="text-white">Hong Kong Sevens</strong>, serving Coca-Cola branded reusable cups at VIP booths as an interactive gateway into the <strong class="text-white">Coke+ rewards</strong> program—another first for Muuse.
+                    </p>
+                </div>
+
+                <div class="stagger-4 glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-full bg-muuse-coral/25 text-muuse-coral flex items-center justify-center font-bold text-xs shrink-0">✨</span>
+                        <p class="text-xs text-muuse-gray">Turning every cup into a digital loyalty touchpoint.</p>
+                    </div>
+                    <a href="https://www.linkedin.com/company/muuse-io/posts/" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-muuse-coral hover:text-white underline underline-offset-2 shrink-0">
+                        Muuse News ↗
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 5: MILESTONE 4 (3,000,000+ REUSABLES SAVED) ==================== -->
+            <section data-slide="4" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-muuse-coral/25 border border-muuse-coral/50 text-muuse-coralLight text-xs font-bold uppercase tracking-wider">
+                        Milestone 04 • Global Impact
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🌍 Worldwide</span>
+                </div>
+
+                <div class="my-auto space-y-5 text-center">
+                    <p class="stagger-1 text-xs font-bold uppercase tracking-[0.2em] text-muuse-coralLight">
+                        Single-Use Items Diverted
+                    </p>
+
+                    <!-- Animated Odometer Counter -->
+                    <div class="stagger-2 py-2">
+                        <div class="font-display font-bold text-5xl sm:text-6xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(237,111,91,0.45)] tabular-nums">
+                            <span id="counter-3m">0</span><span class="text-muuse-coral">+</span>
+                        </div>
+                        <div class="mt-2.5 inline-block px-3.5 py-1 rounded-full bg-white text-xs font-bold text-muuse-charcoal">
+                            Reusables Saved From Landfills
+                        </div>
+                    </div>
+
+                    <p class="stagger-3 text-[15px] text-muuse-gray leading-relaxed max-w-sm mx-auto">
+                        Together with our partners, cafes, and communities across the world, we reached the milestone of <strong class="text-white">3 Million reusables saved from landfills</strong>!
+                    </p>
+
+                    <!-- Impact Breakdown Pills -->
+                    <div class="stagger-4 grid grid-cols-2 gap-3 pt-1 text-left">
+                        <div class="glass-card rounded-2xl p-3.5">
+                            <div class="text-xs text-muuse-gray/75 mb-1">Landfill Waste</div>
+                            <div class="font-display font-bold text-lg text-muuse-coral">3,000,000+</div>
+                            <div class="text-[11px] text-muuse-gray">Disposables replaced</div>
+                        </div>
+                        <div class="glass-card rounded-2xl p-3.5">
+                            <div class="text-xs text-muuse-gray/75 mb-1">Global Footprint</div>
+                            <div class="font-display font-bold text-lg text-white">Worldwide</div>
+                            <div class="text-[11px] text-muuse-gray">Asia &amp; North America</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stagger-4 text-center text-xs text-muuse-gray/75">
+                    Every borrow &amp; return compounds into real planetary impact.
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 6: MILESTONE 5 (100TH REUSE BIRTHDAY AT STARBUCKS) ==================== -->
+            <section data-slide="5" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-white text-muuse-charcoal text-xs font-bold uppercase tracking-wider">
+                        Milestone 05 • The Hero Cup
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🎂 100th Reuse</span>
+                </div>
+
+                <div class="my-auto space-y-5 text-center">
+                    <!-- Celebratory 100th Birthday Badge -->
+                    <div class="stagger-1 relative mx-auto w-28 h-28 flex items-center justify-center">
+                        <div class="absolute inset-0 rounded-full bg-muuse-coral/35 animate-ping"></div>
+                        <div class="relative w-24 h-24 rounded-full bg-gradient-to-tr from-muuse-coral via-muuse-coralLight to-white flex flex-col items-center justify-center text-muuse-charcoal shadow-xl">
+                            <span class="text-xl leading-none">🥳</span>
+                            <span class="font-display font-bold text-3xl leading-none mt-0.5 tabular-nums"><span id="counter-100">0</span>th</span>
+                            <span class="text-[9px] font-extrabold uppercase tracking-wider">Birthday</span>
+                        </div>
+                    </div>
+
+                    <h2 class="stagger-2 font-display font-bold text-3xl sm:text-4xl leading-tight text-white">
+                        Happy <span class="text-muuse-coral">100th Birthday</span> to Our Star Cup!
+                    </h2>
+
+                    <p class="stagger-3 text-[15px] text-muuse-gray leading-relaxed">
+                        We celebrated a <strong class="text-white">100th reuse birthday</strong> for one of our cups at <strong class="text-white">Starbucks</strong>—reused for the 100th time and proving the magic of circular design.
+                    </p>
+
+                    <!-- Lifecycle Visual Comparison -->
+                    <div class="stagger-4 glass-card rounded-2xl p-4 flex items-center justify-around">
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-muuse-coral">1</div>
+                            <div class="text-[11px] text-muuse-gray">Muuse Cup</div>
+                        </div>
+                        <div class="text-white font-display font-bold text-xl">=</div>
+                        <div class="text-center">
+                            <div class="font-display font-bold text-2xl text-white">100</div>
+                            <div class="text-[11px] text-muuse-gray">Single-Use Cups Saved</div>
+                        </div>
+                        <div class="text-white font-display font-bold text-xl">=</div>
+                        <div class="text-center">
+                            <div class="text-2xl">☕</div>
+                            <div class="text-[11px] text-muuse-gray">Starbucks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stagger-4 flex items-center justify-center gap-2 text-xs text-muuse-coralLight font-medium">
+                    <span>Here’s to the next 100 sips! 🎉</span>
+                    <a href="https://lnkd.in/p/gqQnrgAt" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">
+                        See Story ↗
+                    </a>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 7: 2026 YEAR-IN-REVIEW SUMMARY ==================== -->
+            <section data-slide="6" class="slide-content hidden flex-col justify-between h-full py-2">
+                <div class="stagger-1 mb-2">
+                    <h2 class="font-display font-bold text-2xl text-white leading-tight">
+                        2026 Year-in-Review
+                    </h2>
+                    <p class="text-xs text-muuse-coral font-semibold">Muuse Limited • 5 Defining Milestones</p>
+                </div>
+
+                <!-- Scrollable Recap List of All 5 Milestones -->
+                <div class="stagger-2 flex-1 overflow-y-auto custom-scroll space-y-2.5 pr-1 my-1">
+                    <!-- Stat Hero Banner -->
+                    <div class="rounded-2xl p-3.5 bg-gradient-to-r from-muuse-coral to-muuse-coralDark text-white flex items-center justify-between shadow-lg shadow-muuse-coral/25">
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-muuse-gray">Total Global Impact</div>
+                            <div class="font-display font-bold text-2xl leading-none mt-0.5">3,000,000+ Saved</div>
+                        </div>
+                        <span class="text-2xl">🌍</span>
+                    </div>
+
+                    <!-- Milestone 1 -->
+                    <div class="glass-card rounded-2xl p-3 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-muuse-coral/25 text-muuse-coral flex items-center justify-center text-xs font-bold shrink-0">01</span>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">Live Nation × FIFA World Cup 🇨🇦</div>
+                            <p class="text-xs text-muuse-gray/85 mt-0.5">Brought circular reuse to massive live sports &amp; entertainment crowds in Canada.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="glass-card rounded-2xl p-3 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-white/15 text-white flex items-center justify-center text-xs font-bold shrink-0">02</span>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">EcoDabao Smart Vending 🇸🇬</div>
+                            <p class="text-xs text-muuse-gray/85 mt-0.5">Launched a world-first automated smart vending reuse program in Singapore.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="glass-card rounded-2xl p-3 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-muuse-coral/25 text-muuse-coral flex items-center justify-center text-xs font-bold shrink-0">03</span>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">Coca-Cola × HK Sevens 🇭🇰</div>
+                            <p class="text-xs text-muuse-gray/85 mt-0.5">VIP reusable cups doubled as an engagement gateway into Coke+ rewards.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="glass-card rounded-2xl p-3 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-white/15 text-white flex items-center justify-center text-xs font-bold shrink-0">04</span>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">3M Reusables Saved Worldwide 🌍</div>
+                            <p class="text-xs text-muuse-gray/85 mt-0.5">Diverted 3,000,000+ single-use items from landfills across the globe.</p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 5 -->
+                    <div class="glass-card rounded-2xl p-3 flex items-start gap-3">
+                        <span class="w-7 h-7 rounded-xl bg-muuse-coral/25 text-muuse-coral flex items-center justify-center text-xs font-bold shrink-0">05</span>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">100th Reuse Birthday at Starbucks 🎂</div>
+                            <p class="text-xs text-muuse-gray/85 mt-0.5">Celebrated one Muuse cup hitting its 100th reuse cycle at Starbucks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sole Primary Action Button: Season's Greetings -->
+                <div class="stagger-3 pt-2.5">
+                    <button type="button" id="btn-to-holiday" class="w-full py-3.5 px-5 rounded-2xl bg-muuse-coral hover:bg-muuse-coralDark text-white font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-muuse-coral/30 transition active:scale-[0.98] cursor-pointer">
+                        <span>Season's Greetings →</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ==================== SLIDE 8: HOLIDAY FINALE ==================== -->
+            <section data-slide="7" class="slide-content hidden flex-col justify-between h-full py-3">
+                <div class="stagger-1 flex items-center justify-between">
+                    <span class="px-3 py-1 rounded-full bg-muuse-coral/20 border border-muuse-coral/40 text-muuse-coralLight text-xs font-bold uppercase tracking-wider">
+                        Season's Greetings
+                    </span>
+                    <span class="text-xs font-semibold text-muuse-gray">🎄✨ 2026 → 2027</span>
+                </div>
+
+                <div class="my-auto space-y-5 text-center">
+                    <!-- Festive Reusable Cup & Holiday Emblem -->
+                    <div class="stagger-1 relative mx-auto w-24 h-24 rounded-3xl bg-gradient-to-br from-muuse-coral to-muuse-coralDark p-0.5 shadow-2xl shadow-muuse-coral/35">
+                        <div class="w-full h-full rounded-[22px] bg-muuse-charcoal flex flex-col items-center justify-center relative overflow-hidden">
+                            <span class="text-4xl leading-none">🎄</span>
+                            <span class="text-[10px] font-display font-bold uppercase tracking-widest text-muuse-coralLight mt-1">Reuse Joy</span>
+                        </div>
+                    </div>
+
+                    <h2 class="stagger-2 font-display font-bold text-3xl sm:text-[38px] leading-[1.08] tracking-tight text-white">
+                        Merry Christmas &amp; <span class="text-muuse-coral">A Happy New Year!</span>
+                    </h2>
+
+                    <div class="stagger-3 glass-card rounded-3xl p-5 border-muuse-coral/40 space-y-3 text-left">
+                        <p class="text-[15px] text-white font-medium leading-relaxed">
+                            May your celebrations be filled with laughter, love, and lots of <span class="text-muuse-coral font-bold">reuse items</span>!
+                        </p>
+                        <p class="text-xs text-muuse-gray/85 leading-relaxed">
+                            🎅 <strong class="text-white">Official North Pole Memo:</strong> Santa confirmed zero disposable cups made the Nice List this year—keep sipping sustainably into 2027!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="stagger-4 pt-2">
+                    <button type="button" id="btn-replay-2026" class="w-full py-4 px-6 rounded-2xl bg-muuse-coral hover:bg-muuse-coralDark text-white font-display font-bold text-base tracking-wide flex items-center justify-center gap-2.5 shadow-lg shadow-muuse-coral/35 transition transform active:scale-[0.98] cursor-pointer">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+                        </svg>
+                        <span>Replay 2026</span>
+                    </button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Bottom Subtle Navigation Footer -->
+        <footer class="relative z-20 px-6 pb-4 flex items-center justify-between text-[11px] text-muuse-gray/60">
+            <span>← Tap left</span>
+            <span id="slide-counter">1 / 8</span>
+            <span>Tap right →</span>
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * Muuse Wrapped 2026 — Interactive Story Controller
+         * Clean, self-contained navigation supporting explicit buttons, tap-left/tap-right
+         * regions, touch swipe gestures, keyboard shortcuts, animated odometers, and confetti.
+         */
+        (function () {
+            const TOTAL_SLIDES = 8;
+            const SLIDE_DURATION_MS = 6500;
+
+            const SLIDE_THEMES = [
+                'bg-[#333133]', // 0: Cover
+                'bg-[#2C2A2C]', // 1: Live Nation × FIFA World Cup
+                'bg-[#383538]', // 2: EcoDabao Singapore
+                'bg-[#262426]', // 3: Coca-Cola × HK Sevens
+                'bg-[#2E2B2E]', // 4: 3,000,000+ Reusables
+                'bg-[#353235]', // 5: 100th Reuse Birthday
+                'bg-[#333133]', // 6: 2026 Summary
+                'bg-[#2A282A]'  // 7: Holiday Finale
+            ];
+
+            let currentSlide = 0;
+            let isPlaying = true;
+            let slideProgress = 0;
+            let lastFrameTime = null;
+
+            // Core DOM references
+            const storyShell = document.getElementById('story-shell');
+            const progressContainer = document.getElementById('progress-container');
+            const slidesViewport = document.getElementById('slides-viewport');
+            const slides = Array.from(document.querySelectorAll('[data-slide]'));
+            const slideCounter = document.getElementById('slide-counter');
+            const iconPause = document.getElementById('icon-pause');
+            const iconPlay = document.getElementById('icon-play');
+
+            /**
+             * Build top 8-segment story progress bars
+             */
+            function initProgressBars() {
+                progressContainer.innerHTML = '';
+                for (let i = 0; i < TOTAL_SLIDES; i++) {
+                    const track = document.createElement('div');
+                    track.className = 'h-1.5 rounded-full bg-muuse-gray/25 overflow-hidden cursor-pointer';
+                    track.setAttribute('role', 'button');
+                    track.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                    track.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        goToSlide(i);
+                    });
+
+                    const fill = document.createElement('div');
+                    fill.id = `progress-fill-${i}`;
+                    fill.className = 'h-full bg-muuse-coral rounded-full';
+                    fill.style.width = '0%';
+
+                    track.appendChild(fill);
+                    progressContainer.appendChild(track);
+                }
+            }
+
+            /**
+             * Sync progress bar fill widths
+             */
+            function updateProgressUI() {
+                for (let i = 0; i < TOTAL_SLIDES; i++) {
+                    const fill = document.getElementById(`progress-fill-${i}`);
+                    if (!fill) continue;
+                    if (i < currentSlide) {
+                        fill.style.width = '100%';
+                    } else if (i === currentSlide) {
+                        fill.style.width = `${Math.min(100, slideProgress)}%`;
+                    } else {
+                        fill.style.width = '0%';
+                    }
+                }
+            }
+
+            /**
+             * Switch active slide and trigger animations/effects
+             */
+            function goToSlide(index) {
+                if (index < 0) index = 0;
+                if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
+
+                currentSlide = index;
+                slideProgress = 0;
+                lastFrameTime = performance.now();
+
+                // Update shell charcoal tint
+                SLIDE_THEMES.forEach(cls => storyShell.classList.remove(cls));
+                storyShell.classList.add(SLIDE_THEMES[currentSlide]);
+
+                // Toggle slide visibility and trigger staggered entrance
+                slides.forEach((slide, idx) => {
+                    if (idx === currentSlide) {
+                        slide.classList.remove('hidden');
+                        slide.classList.add('flex');
+                        void slide.offsetWidth; // Force reflow for CSS transition
+                        slide.classList.add('slide-active');
+                    } else {
+                        slide.classList.add('hidden');
+                        slide.classList.remove('flex', 'slide-active');
+                    }
+                });
+
+                slideCounter.textContent = `${currentSlide + 1} / ${TOTAL_SLIDES}`;
+
+                // Trigger slide-specific odometer counters & confetti
+                if (currentSlide === 4) {
+                    animateNumber('counter-3m', 0, 3000000, 1600, true);
+                }
+                if (currentSlide === 5) {
+                    animateNumber('counter-100', 0, 100, 1200, false);
+                    launchConfetti();
+                } else if (currentSlide === 7) {
+                    launchConfetti();
+                } else {
+                    stopConfetti();
+                }
+
+                updateProgressUI();
+            }
+
+            function nextSlide() {
+                if (currentSlide < TOTAL_SLIDES - 1) {
+                    goToSlide(currentSlide + 1);
+                } else {
+                    slideProgress = 100;
+                    updateProgressUI();
+                    setPlaying(false);
+                }
+            }
+
+            function prevSlide() {
+                if (slideProgress > 20 && currentSlide > 0) {
+                    slideProgress = 0;
+                    updateProgressUI();
+                } else {
+                    goToSlide(Math.max(0, currentSlide - 1));
+                }
+            }
+
+            function restartStory() {
+                setPlaying(true);
+                goToSlide(0);
+            }
+
+            function setPlaying(state) {
+                isPlaying = state;
+                if (isPlaying) {
+                    iconPause.classList.remove('hidden');
+                    iconPlay.classList.add('hidden');
+                    lastFrameTime = performance.now();
+                } else {
+                    iconPause.classList.add('hidden');
+                    iconPlay.classList.remove('hidden');
+                }
+            }
+
+            function togglePlayPause() {
+                if (!isPlaying && currentSlide === TOTAL_SLIDES - 1 && slideProgress >= 99) {
+                    restartStory();
+                    return;
+                }
+                setPlaying(!isPlaying);
+            }
+
+            /**
+             * Auto-advance timer loop
+             */
+            function storyLoop(timestamp) {
+                if (!lastFrameTime) lastFrameTime = timestamp;
+                const delta = timestamp - lastFrameTime;
+                lastFrameTime = timestamp;
+
+                if (isPlaying) {
+                    // Pause auto-advance on scrollable Summary (6) and Finale (7) so users can read freely
+                    if (currentSlide < TOTAL_SLIDES - 2) {
+                        slideProgress += (delta / SLIDE_DURATION_MS) * 100;
+                        if (slideProgress >= 100) {
+                            nextSlide();
+                        } else {
+                            updateProgressUI();
+                        }
+                    } else if (slideProgress < 100) {
+                        slideProgress = Math.min(100, slideProgress + (delta / 2500) * 100);
+                        updateProgressUI();
+                    }
+                }
+
+                requestAnimationFrame(storyLoop);
+            }
+
+            /**
+             * Smooth Odometer Number Counter
+             */
+            function animateNumber(elementId, start, end, duration, formatCommas) {
+                const el = document.getElementById(elementId);
+                if (!el) return;
+
+                const startTime = performance.now();
+                function step(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 4);
+                    const currentVal = Math.floor(start + (end - start) * eased);
+                    el.textContent = formatCommas ? currentVal.toLocaleString('en-US') : currentVal;
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            /**
+             * Confetti Physics Engine (Strictly Muuse Brand Palette)
+             */
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            const ctx = confettiCanvas.getContext('2d');
+            let confettiParticles = [];
+            let confettiAnimId = null;
+
+            function resizeConfettiCanvas() {
+                confettiCanvas.width = storyShell.clientWidth;
+                confettiCanvas.height = storyShell.clientHeight;
+            }
+
+            function launchConfetti() {
+                resizeConfettiCanvas();
+                const colors = ['#ED6F5B', '#F49686', '#E6E7E8', '#FFFFFF', '#D85843'];
+                confettiParticles = Array.from({ length: 75 }, () => ({
+                    x: Math.random() * confettiCanvas.width,
+                    y: Math.random() * -confettiCanvas.height * 0.5 - 10,
+                    w: Math.random() * 8 + 5,
+                    h: Math.random() * 5 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 2.5,
+                    vy: Math.random() * 3 + 2,
+                    angle: Math.random() * 360,
+                    vAngle: (Math.random() - 0.5) * 8
+                }));
+
+                if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+                renderConfetti();
+            }
+
+            function renderConfetti() {
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                let activeCount = 0;
+
+                confettiParticles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.angle += p.vAngle;
+
+                    if (p.y < confettiCanvas.height + 20) {
+                        activeCount++;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.angle * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                });
+
+                if (activeCount > 0) {
+                    confettiAnimId = requestAnimationFrame(renderConfetti);
+                }
+            }
+
+            function stopConfetti() {
+                if (confettiAnimId) {
+                    cancelAnimationFrame(confettiAnimId);
+                    confettiAnimId = null;
+                }
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+
+            /**
+             * Explicit Button Event Listeners
+             */
+            document.getElementById('btn-unwrap-start').addEventListener('click', (e) => {
+                e.stopPropagation();
+                setPlaying(true);
+                goToSlide(1);
+            });
+
+            document.getElementById('btn-jump-summary').addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(6);
+            });
+
+            document.getElementById('btn-play-pause').addEventListener('click', (e) => {
+                e.stopPropagation();
+                togglePlayPause();
+            });
+
+            document.getElementById('btn-to-holiday').addEventListener('click', (e) => {
+                e.stopPropagation();
+                goToSlide(7);
+            });
+
+            document.getElementById('btn-replay-2026').addEventListener('click', (e) => {
+                e.stopPropagation();
+                restartStory();
+            });
+
+            /**
+             * Unified Tap-Left / Tap-Right Handler on Slides Viewport
+             * Safely ignores any clicks originating from buttons, links, or scrollable area interactions.
+             */
+            slidesViewport.addEventListener('click', (e) => {
+                if (e.target.closest('button, a')) return;
+                const rect = storyShell.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                if (clickX < rect.width * 0.32) {
+                    prevSlide();
+                } else {
+                    nextSlide();
+                }
+            });
+
+            /**
+             * Touch Swipe Gestures
+             */
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            storyShell.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            storyShell.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].screenX - touchStartX;
+                const dy = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) nextSlide();
+                    else prevSlide();
+                }
+            }, { passive: true });
+
+            /**
+             * Keyboard Navigation (Left/Right Arrows & Spacebar)
+             */
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                else if (e.key === 'ArrowLeft') prevSlide();
+                else if (e.key === ' ') {
+                    e.preventDefault();
+                    togglePlayPause();
+                }
+            });
+
+            window.addEventListener('resize', resizeConfettiCanvas);
+
+            // Bootstrap Story
+            initProgressBars();
+            goToSlide(0);
+            requestAnimationFrame(storyLoop);
+        })();
+    </script>
+</body>
+</html>
