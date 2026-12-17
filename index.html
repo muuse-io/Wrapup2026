@@ -26,7 +26,7 @@
             --muuse-surface: rgba(255, 255, 255, 0.06);
             --muuse-surface-strong: rgba(255, 255, 255, 0.10);
             --muuse-gray: #E6E7E8;
-            --muuse-gray-muted: rgba(230, 231, 232, 0.72);
+            --muuse-gray-muted: rgba(230, 231, 232, 0.74);
             --muuse-white: #FFFFFF;
 
             --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -52,7 +52,7 @@
             justify-content: center;
         }
 
-        /* Main Story Viewport Container */
+        /* Main Story Viewport Container (9:16 mobile card on desktop, full screen on mobile) */
         .story-shell {
             position: relative;
             width: 100%;
@@ -305,7 +305,7 @@
 
         .display-title {
             font-family: var(--font-display);
-            font-size: clamp(25px, 6.8vw, 31px);
+            font-size: clamp(24px, 6.6vw, 30px);
             font-weight: 700;
             line-height: 1.12;
             letter-spacing: -0.025em;
@@ -317,8 +317,8 @@
         }
 
         .lead-copy {
-            font-size: 14px;
-            line-height: 1.52;
+            font-size: 13.5px;
+            line-height: 1.5;
             color: var(--muuse-gray);
         }
 
@@ -326,14 +326,14 @@
             background: var(--muuse-surface);
             border: 1px solid rgba(230, 231, 232, 0.16);
             border-radius: 20px;
-            padding: 15px 16px;
+            padding: 14px 16px;
         }
 
         .glass-card-coral {
             background: linear-gradient(145deg, rgba(237, 111, 91, 0.22), rgba(51, 49, 51, 0.72));
             border: 1px solid var(--muuse-coral-border);
             border-radius: 20px;
-            padding: 15px 16px;
+            padding: 14px 16px;
         }
 
         /* Primary & Secondary Action Buttons */
@@ -401,8 +401,8 @@
         .slide-body {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            my: auto;
+            gap: 13px;
+            margin: auto 0;
         }
 
         /* Slide 0 Cover Emblem */
@@ -512,32 +512,56 @@
         .flow-chain-3 {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
 
         .chain-step {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 11px 14px;
-            border-radius: 16px;
+            gap: 11px;
+            padding: 10px 13px;
+            border-radius: 15px;
             background: var(--muuse-surface-strong);
             border: 1px solid rgba(230, 231, 232, 0.16);
         }
 
         .chain-step-num {
-            width: 26px;
-            height: 26px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             background: var(--muuse-coral);
             color: var(--muuse-white);
             font-family: var(--font-display);
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+        }
+
+        /* Swire Properties Shoutout Card */
+        .partner-shoutout {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(237, 111, 91, 0.14));
+            border: 1px solid rgba(230, 231, 232, 0.24);
+        }
+
+        .partner-shoutout-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: var(--muuse-white);
+            color: var(--muuse-coral);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
         }
 
         /* Slide 4 Odometer Display */
@@ -571,7 +595,7 @@
             border-radius: 999px;
             background: var(--muuse-surface-strong);
             border: 1px solid rgba(230, 231, 232, 0.22);
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 600;
             color: var(--muuse-white);
         }
@@ -677,7 +701,7 @@
             display: flex;
             align-items: flex-start;
             gap: 11px;
-            padding: 11px 13px;
+            padding: 10px 13px;
             border-radius: 16px;
             background: var(--muuse-surface);
             border: 1px solid rgba(230, 231, 232, 0.14);
@@ -791,7 +815,7 @@
         <!-- ==================== SLIDES VIEWPORT ==================== -->
         <div id="slidesViewport" class="slides-viewport">
 
-            <!-- ==================== SLIDE 0: COVER ==================== -->
+            <!-- ==================== SLIDE 1 (index 0): COVER ==================== -->
             <section data-slide="0" class="slide is-active">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MUUSE YEAR IN REVIEW</span>
@@ -808,11 +832,11 @@
                     </div>
 
                     <h1 class="stagger-2 display-hero">
-                        2026 <span class="text-coral">UNWRAPPED</span>
+                        Muuse Wrapped <span class="text-coral">2026</span>
                     </h1>
 
                     <p class="stagger-3 lead-copy" style="max-width:320px; font-size:15px;">
-                        The year reuse went global, smart, and circular.
+                        A year of circular reuse at scale—across stadiums, workplaces, and vibrant cities worldwide.
                     </p>
 
                     <div class="stagger-4" style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
@@ -834,7 +858,7 @@
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 1: MILESTONE 1 (CANADA) ==================== -->
+            <!-- ==================== SLIDE 2 (index 1): MILESTONE 01 (CANADA) ==================== -->
             <section data-slide="1" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MILESTONE 01 • CANADA 🇨🇦</span>
@@ -859,12 +883,12 @@
                                     <span class="card-mini-tag">100+ Stadium Events</span>
                                 </div>
                                 <p style="font-size:12.5px; line-height:1.45; color:var(--muuse-gray);">
-                                    With Live Nation, we delivered more than <strong style="color:#FFFFFF;">100 events</strong> this year across different stadiums in Canada—showing how reuse can be done at scale.
+                                    Over <strong style="color:#FFFFFF;">100 stadium events</strong> across Canada this year, proving how circular reuse can be done at scale.
                                 </p>
                             </div>
                         </div>
 
-                        <!-- Card 2: FIFA VIP #1 Fan Zone -->
+                        <!-- Card 2: FIFA VIP #1 FAN ZONE -->
                         <div class="canada-subcard">
                             <div class="card-icon-badge" style="background:rgba(255,255,255,0.14);" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ED6F5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -873,11 +897,11 @@
                             </div>
                             <div style="flex:1;">
                                 <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
-                                    <span style="font-family:var(--font-display); font-weight:700; font-size:14.5px; color:#FFFFFF;">FIFA VIP #1 Fan Zone</span>
-                                    <span class="card-mini-tag" style="background:var(--muuse-coral); color:#FFFFFF;">VIP Reuse</span>
+                                    <span style="font-family:var(--font-display); font-weight:700; font-size:14.5px; color:#FFFFFF;">FIFA VIP #1 FAN ZONE</span>
+                                    <span class="card-mini-tag" style="background:var(--muuse-coral); color:#FFFFFF;">VIP Fan Zone</span>
                                 </div>
                                 <p style="font-size:12.5px; line-height:1.45; color:var(--muuse-gray);">
-                                    We brought circular reuse directly to fans inside the <strong style="color:#FFFFFF;">FIFA VIP #1 Fan Zone</strong> in Canada.
+                                    Bringing reusable cups to fans inside the <strong style="color:#FFFFFF;">FIFA VIP #1 FAN ZONE</strong> in Canada—in collaboration with Live Nation at the VIP Fan Zone (not directly with FIFA).
                                 </p>
                             </div>
                         </div>
@@ -886,15 +910,12 @@
 
                 <div class="stagger-4">
                     <a href="https://lnkd.in/p/gxhBVNNW" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-                        <span>View LinkedIn Post</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
+                        <span>View on LinkedIn →</span>
                     </a>
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 2: MILESTONE 2 (SINGAPORE) ==================== -->
+            <!-- ==================== SLIDE 3 (index 2): MILESTONE 02 (SINGAPORE) ==================== -->
             <section data-slide="2" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MILESTONE 02 • SINGAPORE 🇸🇬</span>
@@ -942,21 +963,18 @@
 
                 <div class="stagger-4">
                     <a href="https://lnkd.in/p/gpEHzwAi" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-                        <span>View LinkedIn Post</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
+                        <span>View on LinkedIn →</span>
                     </a>
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 3: MILESTONE 3 (HONG KONG) ==================== -->
+            <!-- ==================== SLIDE 4 (index 3): MILESTONE 03 (HONG KONG) ==================== -->
             <section data-slide="3" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MILESTONE 03 • HONG KONG 🇭🇰</span>
                 </div>
 
-                <div class="slide-body" style="gap:14px;">
+                <div class="slide-body" style="gap:11px;">
                     <h2 class="stagger-1 display-title">
                         Coca-Cola × <span class="text-coral">HK Sevens</span>
                     </h2>
@@ -966,42 +984,56 @@
                         <div class="chain-step">
                             <span class="chain-step-num">1</span>
                             <div>
-                                <div style="font-family:var(--font-display); font-weight:700; font-size:13.5px; color:#FFFFFF;">VIP Booths at HK Sevens</div>
-                                <div style="font-size:12px; color:var(--muuse-gray-muted);">Premium hospitality touchpoint</div>
+                                <div style="font-family:var(--font-display); font-weight:700; font-size:13px; color:#FFFFFF;">VIP Booths at HK Sevens</div>
+                                <div style="font-size:11.5px; color:var(--muuse-gray-muted);">Premium hospitality touchpoint</div>
                             </div>
                         </div>
                         <div class="chain-step" style="border-color:var(--muuse-coral-border); background:var(--muuse-coral-soft);">
                             <span class="chain-step-num">2</span>
                             <div>
-                                <div style="font-family:var(--font-display); font-weight:700; font-size:13.5px; color:#FFFFFF;">Coca-Cola Branded Muuse Cups</div>
-                                <div style="font-size:12px; color:var(--muuse-gray);">Custom co-branded circular cups in hand</div>
+                                <div style="font-family:var(--font-display); font-weight:700; font-size:13px; color:#FFFFFF;">Coca-Cola Branded Muuse Cups</div>
+                                <div style="font-size:11.5px; color:var(--muuse-gray);">Another first for reuse with Muuse</div>
                             </div>
                         </div>
                         <div class="chain-step">
                             <span class="chain-step-num">3</span>
                             <div>
-                                <div style="font-family:var(--font-display); font-weight:700; font-size:13.5px; color:#FFFFFF;">Coke+ Rewards Program</div>
-                                <div style="font-size:12px; color:var(--muuse-gray-muted);">Interactive digital engagement gateway</div>
+                                <div style="font-family:var(--font-display); font-weight:700; font-size:13px; color:#FFFFFF;">Coke+ Rewards Program</div>
+                                <div style="font-size:11.5px; color:var(--muuse-gray-muted);">Interactive engagement gateway</div>
                             </div>
                         </div>
                     </div>
 
                     <p class="stagger-3 lead-copy">
-                        Serving Coca-Cola branded cups at VIP booths at Hong Kong Sevens turned every reusable cup into an interactive gateway into the <strong style="color:#FFFFFF;">Coke+ rewards program</strong>.
+                        Partnering with Coca-Cola for HK Sevens, we served Coca-Cola branded cups at VIP booths as an engagement tool entering users into the <strong style="color:#FFFFFF;">Coke+ rewards program</strong>.
                     </p>
+
+                    <!-- Swire Properties Shoutout Card -->
+                    <div class="stagger-4 partner-shoutout">
+                        <div class="partner-shoutout-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-family:var(--font-display); font-weight:700; font-size:12px; color:var(--muuse-coral); letter-spacing:0.02em; margin-bottom:2px;">
+                                LONG-STANDING PARTNERSHIP
+                            </div>
+                            <p style="font-size:11.5px; line-height:1.42; color:var(--muuse-gray);">
+                                Grateful for our long-standing partnership with <strong style="color:#FFFFFF;">Swire Properties</strong> in Hong Kong, and for always including sustainability as part of their plans.
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="stagger-4">
-                    <a href="https://www.linkedin.com/company/muuse-io/posts/" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-                        <span>View LinkedIn Post</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
+                    <a href="https://lnkd.in/p/g_T6Fmne" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                        <span>View on LinkedIn →</span>
                     </a>
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 4: MILESTONE 4 (GLOBAL IMPACT) ==================== -->
+            <!-- ==================== SLIDE 5 (index 4): MILESTONE 04 (GLOBAL IMPACT) ==================== -->
             <section data-slide="4" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MILESTONE 04 • GLOBAL IMPACT</span>
@@ -1009,7 +1041,7 @@
 
                 <div class="slide-body" style="gap:16px;">
                     <h2 class="stagger-1 display-title" style="text-align:center;">
-                        Diverted from <span class="text-coral">Landfill</span>
+                        Diverted from Going into the <span class="text-coral">Landfill</span>
                     </h2>
 
                     <div class="stagger-2 odometer-box">
@@ -1027,9 +1059,9 @@
                     </p>
 
                     <div class="stagger-4 city-strip">
+                        <span class="city-pill">🇨🇦 Canada &amp; Beyond</span>
                         <span class="city-pill">🇸🇬 Singapore</span>
                         <span class="city-pill">🇭🇰 Hong Kong</span>
-                        <span class="city-pill">🇨🇦 Canada &amp; Beyond</span>
                     </div>
                 </div>
 
@@ -1038,7 +1070,7 @@
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 5: MILESTONE 5 (100TH REUSE BIRTHDAY) ==================== -->
+            <!-- ==================== SLIDE 6 (index 5): MILESTONE 05 (100TH REUSE BIRTHDAY) ==================== -->
             <section data-slide="5" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">MILESTONE 05 • MILESTONE CUP</span>
@@ -1060,11 +1092,16 @@
                                     <circle cx="9" cy="12" r="1.5" fill="#FFFFFF"/>
                                     <circle cx="39" cy="12" r="1.5" fill="#FFFFFF"/>
                                 </svg>
-                                <span style="font-family:var(--font-display); font-weight:700; font-size:10px; color:#FFFFFF; letter-spacing:0.04em;">1 CUP</span>
+                                <span style="font-family:var(--font-display); font-weight:700; font-size:9.5px; color:#FFFFFF; letter-spacing:0.03em;">100%</span>
                             </div>
                         </div>
 
-                        <!-- Standalone Lifecycle Pill + Separate Bold × 100 Badge -->
+                        <!-- Bold "1 Cup = 100 Reuses" Badge -->
+                        <span class="eyebrow-pill eyebrow-coral" style="font-size:12px;">
+                            1 Cup = 100 Reuses
+                        </span>
+
+                        <!-- Separate Horizontal Lifecycle Pill + Separate Bold × 100 Reuse Cycles Badge -->
                         <div class="lifecycle-equation">
                             <div class="lifecycle-steps-pill">
                                 <span>Borrow</span>
@@ -1077,7 +1114,7 @@
                             </div>
                             <div class="multiplier-badge">
                                 <span class="big-x">× 100</span>
-                                <span class="sub-cycles">Reuse Cycles • 1 Cup = 100 Reuses</span>
+                                <span class="sub-cycles">Reuse Cycles</span>
                             </div>
                         </div>
                     </div>
@@ -1087,21 +1124,18 @@
                     </h2>
 
                     <p class="stagger-3 lead-copy" style="text-align:center;">
-                        We celebrated the <strong>100th reuse birthday</strong> of one of our Muuse cups reused at <strong>Starbucks</strong>—reaching its 100th reuse in action!
+                        We celebrated a single Muuse cup hitting its 100th reuse at <strong>Starbucks</strong>—reaching its <strong>100th reuse in action</strong>!
                     </p>
                 </div>
 
                 <div class="stagger-4">
                     <a href="https://lnkd.in/p/gqQnrgAt" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-                        <span>View LinkedIn Post</span>
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
+                        <span>View on LinkedIn →</span>
                     </a>
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 6: SUMMARY (2026 YEAR-IN-REVIEW) ==================== -->
+            <!-- ==================== SLIDE 7 (index 6): 2026 YEAR-IN-REVIEW SUMMARY ==================== -->
             <section data-slide="6" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">2026 YEAR-IN-REVIEW</span>
@@ -1109,7 +1143,7 @@
 
                 <div class="slide-body" style="gap:11px;">
                     <h2 class="stagger-1 display-title" style="font-size:24px;">
-                        Muuse <span class="text-coral">2026 Recap</span>
+                        Muuse <span class="text-coral">2026 Summary</span>
                     </h2>
 
                     <div class="stagger-2 summary-list">
@@ -1117,7 +1151,7 @@
                             <span class="summary-num">01</span>
                             <div>
                                 <div class="summary-item-title">Canada 🇨🇦</div>
-                                <p class="summary-item-desc">100+ stadium events with Live Nation &amp; fan reuse at the FIFA VIP #1 Fan Zone.</p>
+                                <p class="summary-item-desc">Live Nation 100+ stadium events &amp; reusable cups at the FIFA VIP #1 FAN ZONE.</p>
                             </div>
                         </div>
 
@@ -1133,7 +1167,7 @@
                             <span class="summary-num">03</span>
                             <div>
                                 <div class="summary-item-title">Hong Kong 🇭🇰</div>
-                                <p class="summary-item-desc">Coca-Cola branded Muuse cups at HK Sevens VIP booths powering Coke+ rewards.</p>
+                                <p class="summary-item-desc">Coca-Cola × HK Sevens VIP cups powering Coke+ rewards, alongside our long-standing partnership with Swire Properties.</p>
                             </div>
                         </div>
 
@@ -1141,7 +1175,7 @@
                             <span class="summary-num">04</span>
                             <div>
                                 <div class="summary-item-title">Global Impact 🌍</div>
-                                <p class="summary-item-desc">Diverted 3,000,000+ single-use items from going into the landfill worldwide.</p>
+                                <p class="summary-item-desc">3,000,000+ single-use items diverted from going into the landfill worldwide.</p>
                             </div>
                         </div>
 
@@ -1149,7 +1183,7 @@
                             <span class="summary-num">05</span>
                             <div>
                                 <div class="summary-item-title">100th Reuse Birthday 🎂</div>
-                                <p class="summary-item-desc">Celebrated a Muuse cup at Starbucks reaching its 100th reuse in action.</p>
+                                <p class="summary-item-desc">Celebrated a single Muuse cup at Starbucks reaching its 100th reuse in action.</p>
                             </div>
                         </div>
                     </div>
@@ -1162,7 +1196,7 @@
                 </div>
             </section>
 
-            <!-- ==================== SLIDE 7: HOLIDAY FINALE ==================== -->
+            <!-- ==================== SLIDE 8 (index 7): MERRY CHRISTMAS & HAPPY NEW YEAR ==================== -->
             <section data-slide="7" class="slide">
                 <div class="stagger-1">
                     <span class="eyebrow-pill eyebrow-coral">🎄 SEASON'S GREETINGS FROM MUUSE</span>
@@ -1186,7 +1220,7 @@
                             </svg>
                         </div>
 
-                        <!-- Holiday Wreath + Santa-Hat Reusable Cup Emblem -->
+                        <!-- Festive Wreath & Santa-Hat Reusable Cup Emblem -->
                         <div style="position:relative; width:104px; height:104px; display:flex; align-items:center; justify-content:center;">
                             <svg width="104" height="104" viewBox="0 0 110 110" fill="none" aria-hidden="true">
                                 <circle cx="55" cy="56" r="44" stroke="#E6E7E8" stroke-width="3" stroke-dasharray="8 6" opacity="0.55"/>
@@ -1257,7 +1291,7 @@
             const ctx = confettiCanvas.getContext('2d');
 
             const TOTAL_SLIDES = slides.length; // 8 slides (0 to 7)
-            const SLIDE_DURATION_MS = 6500;
+            const SLIDE_DURATION_MS = 7000;
             const TICK_MS = 50;
 
             let currentSlide = 0;
@@ -1336,7 +1370,7 @@
             }
 
             // =================================================================
-            // ANIMATED ODOMETER (SLIDE 4: 0 -> 3,000,000+)
+            // ANIMATED ODOMETER (SLIDE 5: 0 -> 3,000,000+)
             // =================================================================
             function animateOdometer() {
                 if (!odometerValue) return;
@@ -1408,7 +1442,6 @@
                 if (currentSlide < TOTAL_SLIDES - 1) {
                     goToSlide(currentSlide + 1);
                 } else {
-                    // Stop auto-advance at final holiday slide
                     elapsedMs = SLIDE_DURATION_MS;
                     syncProgressBars();
                 }
@@ -1433,7 +1466,6 @@
                 if (timerId) clearInterval(timerId);
                 timerId = setInterval(function () {
                     if (isPaused) return;
-                    // Do not auto-advance past the final holiday card
                     if (currentSlide === TOTAL_SLIDES - 1 && elapsedMs >= SLIDE_DURATION_MS) {
                         return;
                     }
@@ -1453,7 +1485,7 @@
             }
 
             // =================================================================
-            // EVENT LISTENERS (BUTTONS, TAP ZONES, SWIPES, KEYBOARD)
+            // EVENT LISTENERS (BUTTONS, LINKS, TAP ZONES, SWIPES, KEYBOARD)
             // =================================================================
             if (startStoryBtn) {
                 startStoryBtn.addEventListener('click', function (e) {
